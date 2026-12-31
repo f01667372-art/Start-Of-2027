@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027</title>
+
+<style>
+*{
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent;
+}
+
+body{
+ margin:0;
+ background:#080313;
+ color:white;
+ font-family:Arial,sans-serif;
+ overflow:hidden;
+ text-align:center;
+}
+
+#background{
+ position:fixed;
+ inset:0;
+ background:radial-gradient(ellipse at 50% 20%,
+ #512276,#190c36 45%,#080313 85%);
+ animation:bgMove 8s infinite alternate;
+}
+
+@keyframes bgMove{
+ from{filter:brightness(.8)}
+ to{filter:brightness(1.3)}
+}
+
+canvas{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+}
+
+#stars{z-index:1}
+#fire{z-index:5}
+
+section{
+ position:fixed;
+ inset:0;
+ display:none;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:25px;
+ overflow-y:auto;
+ z-index:2;
+}
+
+section.active{
+ display:flex;
+ animation:appear .8s ease both;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px) scale(.95)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+h1{
+ font-size:clamp(48px,13vw,95px);
+ margin:12px 0;
+ line-height:1.15;
+}
+
+h2{
+ color:#ffda88;
+ font-size:clamp(25px,7vw,38px);
+}
+
+p{
+ font-size:18px;
+ line-height:1.7;
+}
+
+.gold{
+ background:linear-gradient(
+ 180deg,#fff9cf,#ffd46a,#d98a20,#fff2b2);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+ filter:drop-shadow(0 0 12px #ffb62c77);
+}
+
+button{
+ border:1px solid #ffe7ac;
+ border-radius:50px;
+ padding:15px 30px;
+ margin:14px 5px;
+ font-size:17px;
+ font-weight:bold;
+ color:#301638;
+ background:linear-gradient(120deg,
+ #ffe8a4,#ffb7d5);
+ box-shadow:0 0 22px #ffb95c55;
+ cursor:pointer;
+ transition:transform .2s;
+}
+
+button:active{
+ transform:scale(.94);
+}
+
+#musicBtn{
+ position:fixed;
+ top:12px;
+ right:12px;
+ z-index:10;
+ padding:10px 15px;
+ font-size:14px;
+ background:#211132;
+ color:white;
+}
+
+.glass{
+ background:#ffffff0d;
+ border:1px solid #ffffff33;
+ backdrop-filter:blur(12px);
+ border-radius:24px;
+ padding:25px;
+ max-width:420px;
+ width:100%;
+ box-shadow:0 0 35px #c776ff22;
+}
+
+#count{
+ font-size:150px;
+ animation:countPop 1s infinite;
+}
+
+@keyframes countPop{
+ 0%{opacity:0;transform:scale(1.8)}
+ 30%{opacity:1;transform:scale(1)}
+ 100%{opacity:.8;transform:scale(.9)}
+}
+
+.envelope{
+ font-size:90px;
+ cursor:pointer;
+ animation:float 2s infinite alternate;
+}
+
+@keyframes float{
+ from{transform:translateY(0)}
+ to{transform:translateY(-12px)}
+}
+
+.paper{
+ background:linear-gradient(135deg,#fff9e6,#ffdfaa);
+ color:#573522;
+ border:3px solid #e8b65e;
+ border-radius:18px;
+ padding:22px;
+ width:100%;
+ max-width:420px;
+ box-shadow:0 0 35px #ffc25b55;
+}
+
+.paper h2{color:#9b5326}
+
+#letterText{
+ min-height:100px;
+ font-size:17px;
+ line-height:1.6;
+}
+
+.gallery{
+ width:min(85vw,340px);
+ height:min(48vh,380px);
+ position:relative;
+ overflow:hidden;
+ border:3px solid #ffd27a;
+ border-radius:22px;
+ box-shadow:0 0 28px #ffbd5b66;
+ background:#241238;
+}
+
+.slide{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ opacity:0;
+ transform:scale(1.1);
+ transition:opacity 1s,transform 4s;
+}
+
+.slide.show{
+ opacity:1;
+ transform:scale(1);
+}
+
+.dots{
+ display:flex;
+ gap:8px;
+ margin:12px;
+}
+
+.dot{
+ width:9px;
+ height:9px;
+ border-radius:50%;
+ background:#ffffff55;
+}
+
+.dot.on{background:#ffd478}
+
+.wish{
+ animation:shine 2s infinite alternate;
+}
+
+@keyframes shine{
+ from{transform:scale(1)}
+ to{transform:scale(1.04)}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div id="background"></div>
+<canvas id="stars"></canvas>
+<canvas id="fire"></canvas>
+
+<audio id="music" loop preload="none">
+ <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()">
+ 🔇 Music
+</button>
+
+<!-- PAGE 1 -->
+<section id="p1" class="active">
+ <h1 id="hi" class="gold"></h1>
+ <p>Something special is waiting for you...</p>
+ <button onclick="start()">Start ✨</button>
+</section>
+
+<!-- PAGE 2 -->
+<section id="p2">
+ <div class="glass">
+  <h1 class="gold">2027</h1>
+  <h2>A New Beginning</h2>
+  <p>New dreams. New hopes. New memories.</p>
+  <button onclick="go(3)">I'm Ready ➜</button>
+ </div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="p3">
+ <h2>Get Ready! ✨</h2>
+ <h1 id="count" class="gold">3</h1>
+</section>
+
+<!-- PAGE 4 -->
+<section id="p4">
+ <div id="closedLetter">
+  <div class="envelope" onclick="openLetter()">💌</div>
+  <h2>A Special Letter</h2>
+  <button onclick="openLetter()">Open Letter</button>
+ </div>
+
+ <div id="openedLetter" style="display:none;width:100%">
+  <div class="paper" style="margin:auto">
+   <h2>Dear Friend, ❤️</h2>
+   <p id="letterText"></p>
+  </div>
+  <button id="nextLetter" style="display:none"
+   onclick="go(5)">See Memories 🖼️</button>
+ </div>
+</section>
+
+<!-- PAGE 5 -->
+<section id="p5">
+ <h2>Beautiful Memories</h2>
+
+ <div class="gallery">
+  <img class="slide show" src="pic1.jpg" alt="Memory 1">
+  <img class="slide" src="pic2.jpg" alt="Memory 2">
+  <img class="slide" src="pic3.jpg" alt="Memory 3">
+ </div>
+
+ <div class="dots">
+  <span class="dot on"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+ </div>
+
+ <button onclick="go(6)">Final Wish 🎉</button>
+</section>
+
+<!-- PAGE 6 -->
+<section id="p6">
+ <div class="wish">
+  <h1 class="gold">Happy New Year 2027!</h1>
+ </div>
+ <p>May this year bring endless happiness,
+ success, peace and beautiful memories. ❤️</p>
+
+ <button onclick="celebrate()">Fireworks 🎆</button>
+ <button onclick="replay()">Replay 🔄</button>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+let page=1;
+let timers=[];
+let galleryTimer;
+let particles=[];
+let slideIndex=0;
+
+function later(fn,ms){
+ const t=setTimeout(fn,ms);
+ timers.push(t);
+ return t;
+}
+
+function clearTimers(){
+ timers.forEach(clearTimeout);
+ timers=[];
+ clearInterval(galleryTimer);
+}
+
+function typeText(el,text,speed,done){
+ el.textContent="";
+ let i=0;
+
+ function tick(){
+  el.textContent=text.slice(0,++i);
+  if(i<text.length) later(tick,speed);
+  else if(done) done();
+ }
+ tick();
+}
+
+function go(n){
+ clearTimers();
+ page=n;
+
+ document.querySelectorAll("section").forEach(s=>{
+  s.classList.remove("active");
+ });
+
+ $("p"+n).classList.add("active");
+
+ if(n===3) countdown();
+ if(n===4) resetLetter();
+ if(n===5) startGallery();
+ if(n===6) celebrate();
+}
+
+function intro(){
+ typeText($("hi"),"Hi 👋",180);
+}
+
+function start(){
+ go(2);
+ $("music").volume=.35;
+ $("music").play().then(()=>{
+  $("musicBtn").textContent="🔊 Music";
+ }).catch(()=>{
+  $("musicBtn").textContent="🔇 Music";
+ });
+}
+
+function toggleMusic(){
+ const m=$("music");
+
+ if(m.paused){
+  m.play().then(()=>{
+   $("musicBtn").textContent="🔊 Music";
+  }).catch(()=>{
+   $("musicBtn").textContent="Add music.mp3";
+  });
+ }else{
+  m.pause();
+  $("musicBtn").textContent="🔇 Music";
+ }
+}
+
+function countdown(){
+ let n=3;
+ const el=$("count");
+
+ function show(){
+  el.textContent=n;
+  el.style.animation="none";
+  void el.offsetWidth;
+  el.style.animation="countPop 1s";
+ }
+
+ show();
+
+ function next(){
+  n--;
+  if(n===0){
+   go(4);
+   return;
+  }
+  show();
+  later(next,1000);
+ }
+
+ later(next,1000);
+}
+
+function resetLetter(){
+ $("closedLetter").style.display="block";
+ $("openedLetter").style.display="none";
+ $("nextLetter").style.display="none";
+ $("letterText").textContent="";
+}
+
+function openLetter(){
+ $("closedLetter").style.display="none";
+ $("openedLetter").style.display="block";
+
+ const message=
+ "Another year has passed, and a beautiful new chapter begins. "+
+ "Thank you for being part of my memories. "+
+ "May this new year bring you happiness, success, "+
+ "peace and countless reasons to smile. Happy New Year!";
+
+ typeText($("letterText"),message,28,()=>{
+  $("nextLetter").style.display="inline-block";
+ });
+}
+
+function startGallery(){
+ slideIndex=0;
+ showSlide();
+ galleryTimer=setInterval(()=>{
+  slideIndex=(slideIndex+1)%3;
+  showSlide();
+ },3000);
+}
+
+function showSlide(){
+ document.querySelectorAll(".slide").forEach((s,i)=>{
+  s.classList.toggle("show",i===slideIndex);
+ });
+
+ document.querySelectorAll(".dot").forEach((s,i)=>{
+  s.classList.toggle("on",i===slideIndex);
+ });
+}
+
+function replay(){
+ particles=[];
+ go(1);
+ intro();
+}
+
+// CANVAS SETUP
+const star=$("stars");
+const fire=$("fire");
+const sc=star.getContext("2d");
+const fc=fire.getContext("2d");
+
+let W,H,stars=[];
+
+function resize(){
+ W=innerWidth;
+ H=innerHeight;
+
+ star.width=fire.width=W;
+ star.height=fire.height=H;
+
+ stars=Array.from({length:100},()=>({
+  x:Math.random()*W,
+  y:Math.random()*H,
+  r:Math.random()*1.7+.3,
+  a:Math.random()*Math.PI*2
+ }));
+}
+
+addEventListener("resize",resize);
+resize();
+
+function burst(){
+ const x=W*(.15+Math.random()*.7);
+ const y=H*(.12+Math.random()*.42);
+ const hue=Math.random()*360;
+
+ for(let i=0;i<85;i++){
+  const a=Math.random()*Math.PI*2;
+  const v=1+Math.random()*4;
+
+  particles.push({
+   x,y,
+   vx:Math.cos(a)*v,
+   vy:Math.sin(a)*v,
+   life:1,
+   color:`hsl(${hue},100%,70%)`,
+   confetti:false
+  });
+ }
+}
+
+function celebrate(){
+ for(let i=0;i<12;i++){
+  later(burst,i*350);
+ }
+
+ for(let i=0;i<100;i++){
+  particles.push({
+   x:Math.random()*W,
+   y:-Math.random()*H,
+   vx:Math.random()*2-1,
+   vy:1+Math.random()*2,
+   life:2,
+   color:`hsl(${Math.random()*360},90%,70%)`,
+   confetti:true
+  });
+ }
+}
+
+function draw(t){
+ sc.clearRect(0,0,W,H);
+
+ stars.forEach(s=>{
+  s.y-=.12;
+  if(s.y<0)s.y=H;
+
+  sc.globalAlpha=.45+.4*Math.sin(t*.001+s.a);
+  sc.fillStyle="#fff1cb";
+  sc.beginPath();
+  sc.arc(s.x,s.y,s.r,0,Math.PI*2);
+  sc.fill();
+ });
+
+ sc.globalAlpha=1;
+ fc.clearRect(0,0,W,H);
+
+ particles.forEach(p=>{
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.vy+=p.confetti?.006:.025;
+  p.life-=p.confetti?.008:.014;
+
+  fc.globalAlpha=Math.max(0,Math.min(1,p.life));
+  fc.fillStyle=p.color;
+
+  if(p.confetti){
+   fc.fillRect(p.x,p.y,5,9);
+  }else{
+   fc.beginPath();
+   fc.arc(p.x,p.y,2.5,0,Math.PI*2);
+   fc.fill();
+  }
+ });
+
+ particles=particles.filter(p=>p.life>0);
+ fc.globalAlpha=1;
+ requestAnimationFrame(draw);
+}
+
+requestAnimationFrame(draw);
+intro();
+</script>
+</body>
+</html>
